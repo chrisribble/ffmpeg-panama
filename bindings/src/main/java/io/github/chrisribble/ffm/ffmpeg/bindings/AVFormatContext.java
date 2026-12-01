@@ -89,6 +89,7 @@ import static java.lang.foreign.MemoryLayout.PathElement.*;
  *     int (*io_open)(struct AVFormatContext *, AVIOContext **, const char *, int, AVDictionary **);
  *     int (*io_close2)(struct AVFormatContext *, AVIOContext *);
  *     int64_t duration_probesize;
+ *     char *name;
  * }
  * }
  */
@@ -178,7 +179,8 @@ public class AVFormatContext {
         FFmpeg.C_POINTER.withName("dump_separator"),
         FFmpeg.C_POINTER.withName("io_open"),
         FFmpeg.C_POINTER.withName("io_close2"),
-        FFmpeg.C_LONG.withName("duration_probesize")
+        FFmpeg.C_LONG.withName("duration_probesize"),
+        FFmpeg.C_POINTER.withName("name")
     ).withName("AVFormatContext");
 
     /**
@@ -3559,6 +3561,50 @@ public class AVFormatContext {
      */
     public static void duration_probesize(MemorySegment struct, long fieldValue) {
         struct.set(duration_probesize$LAYOUT, duration_probesize$OFFSET, fieldValue);
+    }
+
+    private static final AddressLayout name$LAYOUT = (AddressLayout)$LAYOUT.select(groupElement("name"));
+
+    /**
+     * Layout for field:
+     * {@snippet lang=c :
+     * char *name
+     * }
+     */
+    public static final AddressLayout name$layout() {
+        return name$LAYOUT;
+    }
+
+    private static final long name$OFFSET = $LAYOUT.byteOffset(groupElement("name"));
+
+    /**
+     * Offset for field:
+     * {@snippet lang=c :
+     * char *name
+     * }
+     */
+    public static final long name$offset() {
+        return name$OFFSET;
+    }
+
+    /**
+     * Getter for field:
+     * {@snippet lang=c :
+     * char *name
+     * }
+     */
+    public static MemorySegment name(MemorySegment struct) {
+        return struct.get(name$LAYOUT, name$OFFSET);
+    }
+
+    /**
+     * Setter for field:
+     * {@snippet lang=c :
+     * char *name
+     * }
+     */
+    public static void name(MemorySegment struct, MemorySegment fieldValue) {
+        struct.set(name$LAYOUT, name$OFFSET, fieldValue);
     }
 
     /**
