@@ -73,7 +73,7 @@ public final class MediaAnalyzer {
 	private static final long BITS_PER_BYTE = 8;
 	private static final long BPS_TO_KBPS = 1000;
 	private static final long NANOS_PER_SECOND = TimeUnit.SECONDS.toNanos(1L);
-	// see const int32_t matrix[9] parameter in https://www.ffmpeg.org/doxygen/8.0/display_8h.html
+	// see const int32_t matrix[9] parameter in https://www.ffmpeg.org/doxygen/9.0/display_8h.html
 	private static final long DISPLAY_MATRIX_BYTES = 9L * Integer.BYTES;
 
 	private final Path[] inputs;
@@ -595,7 +595,7 @@ public final class MediaAnalyzer {
 		/**
 		 * The rotation a video pipeline should apply to display frames in the correct orientation.
 		 *
-		 * @see <a href="https://www.ffmpeg.org/doxygen/8.0/group__lavu__video__display.html">FFmpeg
+		 * @see <a href="https://www.ffmpeg.org/doxygen/9.0/group__lavu__video__display.html">FFmpeg
 		 *      display transformation matrix</a>
 		 */
 		public interface Rotation {
@@ -616,7 +616,7 @@ public final class MediaAnalyzer {
 
 		record RotationImpl(int degrees) implements Rotation {
 			RotationImpl {
-				// https://www.ffmpeg.org/doxygen/8.0/group__lavu__video__display.html#gaac2ea94d3f66496c758349450b5b0217
+				// https://www.ffmpeg.org/doxygen/9.0/group__lavu__video__display.html#gaac2ea94d3f66496c758349450b5b0217
 				if (degrees < -180 || degrees > 180) {
 					throw new IllegalArgumentException("degrees must be between -180 and 180");
 				}
