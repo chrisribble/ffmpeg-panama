@@ -206,7 +206,7 @@ public class MediaAnalyzerTest {
 	}
 
 	public static void main(final String[] args) {
-		var analyzer = new MediaAnalyzer(MediaResources.HDR_TEST.getPath());
+		var analyzer = new MediaAnalyzer(MediaResources.ROTATION_METADATA_TEST.getPath());
 
 		long startNanos = System.nanoTime();
 
@@ -230,8 +230,11 @@ public class MediaAnalyzerTest {
 			System.out.println("Codec profile                            : " + videoInfo.codec().profile());
 			System.out.println("Duration                                 : " + videoInfo.duration());
 			System.out.println("Bit rate                                 : " + videoInfo.bitrateKbps() + " kb/s");
-			System.out.println("Width                                    : " + videoInfo.resolution().width());
-			System.out.println("Height                                   : " + videoInfo.resolution().height());
+			System.out.println("Width                                    : " + videoInfo.resolution().width() + " pixels");
+			System.out.println("Height                                   : " + videoInfo.resolution().height() + " pixels");
+			videoInfo.rotation().ifPresent(rotation -> {
+				System.out.println("Rotation                                 : " + -1 * rotation.degrees() + "°");
+			});
 			System.out.println("Frame rate mode                          : " + videoInfo.frameRate().mode());
 			System.out.println("Frame rate                               : " + getFrameRate(videoInfo) + " FPS");
 			videoInfo.gop().ifPresent(info -> {
