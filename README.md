@@ -51,6 +51,7 @@ Compatibility:
 | Version | FFmpeg shared library version |
 | --- | --- |
 | 0.8.x | 8.x.x |
+| 0.9.x | 9.x.x |
 
 See [RELEASING.md](RELEASING.md) for how releases are published.
 
